@@ -27,6 +27,7 @@ Guoqingzhangwade.github.io/
 |-- publications.html      (Selected Publications)
 |-- style.css
 |-- visitors.js           (Visitor map and page-view requests)
+|-- city-map.js           (City projection, marker layout, zoom and pan)
 |-- analytics.js           (Optional GoatCounter integration)
 |-- README.md
 |-- files/
@@ -71,13 +72,16 @@ If a large image needs to be reused as a small thumbnail (as with the publicatio
 
 ## Visitor map
 
-The five portfolio pages load `visitors.js`. Each visible page load on `https://guoqingzhangwade.github.io` sends one anonymous request, including refreshes. The counter excludes automated previews, prefetches, and browsers that signal Do Not Track or Global Privacy Control. The map at `/#visitors` shows all-time or 30-day totals, a country and region list, and daily history for the last 30 days. Switching filters does not add a view.
+The five public pages load `visitors.js`. Each visible page load, including refreshes, records one page view. Local previews, browser automation and requests with Do Not Track or Global Privacy Control are excluded. The homepage also offers a browser-specific opt-out in the map’s privacy disclosure. Local storage holds only this preference.
 
-The [portfolio counter](https://guoqing-portfolio-views.musicalhost.chatgpt.site/stats) runs separately as a public ChatGPT Sites Worker. Its D1 table `daily_views` holds only the UTC date, country code, and count. The Worker infers the approximate country from Cloudflare request metadata. It does not write IP addresses or visitor identifiers to the database. Unlocated views (`ZZ`) count toward total views. The browser sends no credentials, referrer, page URL, or persistent visitor ID.
+The [visitor map](https://guoqingzhangwade.github.io/#visitors) shows country totals as shading, with one dot per identified city. Select a city from the list or the map to zoom in. Drag the enlarged map or use the zoom controls. Nearby dots separate for readability, with fine lines back to their locations. The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain outlines and the Equal Earth projection.
 
-- `GET /stats` reads aggregate counts. The homepage requests `POST /view?summary=1` to include the new view in the returned totals. Other pages use `POST /view` without a summary.
-- If the portfolio domain changes, update the allowed origin in both the Worker and `visitors.js`. The origin check prevents cross-site browser writes. Like other public counters, it cannot exclude all bots or forged requests.
-- The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain country boundaries and representative points in the Equal Earth projection. Dots represent regions, not exact visitor locations.
+For eligible loads the browser requests an estimate from [GeoJS](https://www.geojs.io/privacy/), which sees the connecting IP and uses MaxMind GeoLite. The counter receives only the estimated city, region, country code and coordinates rounded to tenths of a degree. Lookups that fail, take over 1.8 seconds, report a radius over 100 km or disagree with the edge country fall back to a country count. Earlier country-only views cannot be assigned to cities. VPNs and mobile networks can affect estimates.
+
+The [counter](https://guoqing-portfolio-views.musicalhost.chatgpt.site/stats) is a separate public ChatGPT Sites Worker. Its D1 tables are `daily_views` (UTC date, country, count) and `daily_city_views` (UTC date, country, region, city, approximate grid coordinates and count). City counts are a subset of the country totals. The counter does not persist visitor IPs, device IDs or request-level logs.
+
+- `GET /stats` reads aggregate counts including daily totals for the last 30 days. The homepage uses `POST /view?summary=1` to include the new view. Other pages use `POST /view`. Map interactions never count as views.
+- If the domain changes, update the allowed origin in both the Worker and `visitors.js`. The browser origin check and location validation cannot exclude all bots or forged reports.
 
 ## Optional GoatCounter integration
 

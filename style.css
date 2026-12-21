@@ -1156,10 +1156,134 @@ footer {
     cursor: pointer;
 }
 
+.map-toolbar,
+.map-key,
+.map-zoom,
+.view-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.map-toolbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.map-key {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    gap: 14px;
+}
+
+.map-key span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background: #e87821;
+}
+
+.map-key span + span::before {
+    border-radius: 2px;
+    background: var(--secondary);
+}
+
+.map-zoom {
+    margin-left: auto;
+}
+
+.map-zoom button {
+    min-width: 34px;
+    height: 34px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: 600 1.25rem/1 var(--font-body);
+}
+
+.map-zoom [data-zoom="reset"] {
+    font-size: 0.875rem;
+    padding: 0 10px;
+}
+
+.visitors button:disabled {
+    opacity: .57;
+    cursor: default;
+}
+
+.map-zoom button:enabled:hover,
+.view-counts button:hover {
+    background: #dfeff1;
+}
+
+.visitor-map path,
+.visitor-map circle,
+.city-leader {
+    vector-effect: non-scaling-stroke;
+}
+
 .visitor-map circle {
-    fill: #f49c53;
+    fill: #ee8125;
     stroke: #fff;
-    stroke-width: 2;
+    stroke-width: 1.4px;
+}
+
+.visitor-map circle.selected {
+    fill: #ffb358;
+    stroke: #112f46;
+    stroke-width: 2px;
+}
+
+.city-leader {
+    stroke: #527084;
+    stroke-width: .9px;
+    pointer-events: none;
+}
+
+.visitor-map svg.zoomed {
+    touch-action: none;
+    cursor: grab;
+}
+
+.visitor-map svg.zoomed:active {
+    cursor: grabbing;
+}
+
+.view-group {
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.view-group button {
+    padding: 8px 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+}
+
+.view-group button[aria-pressed="true"] {
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.view-info p + p {
+    margin-top: 8px;
+}
+
+.view-info a,
+#privacy-choice {
+    color: var(--secondary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+#privacy-choice {
+    padding-block: 10px;
+    font-weight: 600;
 }
 
 .visitor-map path.selected {
@@ -1287,6 +1411,10 @@ footer {
 
     .visitor-geo {
         padding: 12px;
+    }
+
+    .map-key {
+        gap: 10px;
     }
 
     .visitor-stats dl {
