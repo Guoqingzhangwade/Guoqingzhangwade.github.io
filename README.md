@@ -8,12 +8,12 @@ The site is a static, multi-page HTML/CSS portfolio (no build step, no framework
 
 ## Current Content
 
-- Ph.D. Mechanical Engineering positioning, updated after the April 30, 2026 thesis defense
-- Incoming postdoctoral researcher at UC San Diego ECE (starting November 2026), working with Prof. Nikolay Atanasov and Prof. Tania Morimoto on an ARPA-H-funded soft continuum robot project
-- Latest resume link: `files/Resume_Guoqing_2026_v2.pdf`
+- Ph.D. in Mechanical Engineering from Stevens Institute of Technology, defended April 30, 2026
+- Postdoctoral researcher at UC San Diego ECE since December 3, 2026, working with Prof. Nikolay Atanasov and Prof. Tania Morimoto on an ARPA-H-funded soft continuum robot for stroke intervention
+- The current resume is `files/Resume_Guoqing_2026_v3.pdf`. Earlier versions remain in `files/`.
 - Johnson & Johnson and Auris Health robotics R&D experience
 - Stevens Ph.D. research projects on shape, force, and wrench estimation
-- TMECH/AIM Focused Section paper published June 24, 2026 and presented at AIM 2026 (Genova); TRO paper presented by co-author Dr. Long Wang at IROS 2026 (Pittsburgh)
+- TMECH/AIM Focused Section paper published June 24, 2026 and presented at AIM 2026 (Genoa). Co-author Dr. Long Wang presented the TRO paper at IROS 2026 (Pittsburgh).
 - Lightweight optional GoatCounter analytics wiring
 
 ## File Structure
@@ -31,7 +31,8 @@ Guoqingzhangwade.github.io/
 |-- files/
 |   |-- Resume_Guoqing_Zhang.pdf
 |   |-- Resume_Guoqing_2026_v1.pdf
-|   `-- Resume_Guoqing_2026_v2.pdf
+|   |-- Resume_Guoqing_2026_v2.pdf
+|   `-- Resume_Guoqing_2026_v3.pdf
 |-- images/
 |   |-- profile.jpg
 |   |-- favicon-32.png / favicon-192.png / favicon-512.png
@@ -50,12 +51,11 @@ Guoqingzhangwade.github.io/
 
 The site is split into five pages that each repeat the same `<nav class="sitenav">` and `<footer>` markup (copy/paste, no templating) — if you change the nav links, update it in all five files.
 
-- `index.html` (Home): hero (photo, tagline, contact links, recent milestones), a condensed "Now" section, and a 3-item News preview linking to `news.html`.
+- `index.html` shows the current affiliation, research focus, and contact links. It also previews the latest three news entries and two papers with DOI and arXiv links.
 - `about.html`: full bio paragraphs + Technical Skills grid.
 - `news.html`: the complete dated News feed, newest first. Add entries as `<li><time datetime="YYYY-MM-DD">...</time><span>...</span></li>` inside `.news-list`; mirror the newest 2-3 into `index.html`'s `.home-news-preview` list too.
-- `projects.html`: Research Platforms showcase + Featured Projects & Experience (the old single-page sections, merged here).
-- `publications.html`: publication cards. The two active papers use `.publication-media` (with a thumbnail in `images/`) and a `.publication-actions` button (DOI or arXiv link); older/in-prep entries are plain `.publication` cards with no thumbnail.
-- The resume button currently points to `files/Resume_Guoqing_2026_v2.pdf`.
+- `projects.html` features research platforms and experience. The homepage links to the current UC San Diego project at `#stroke-robot`.
+- `publications.html` lists selected papers. Each published paper has DOI and arXiv links in `.publication-actions`. The two featured papers also have thumbnails.
 - Contact links row: Email, LinkedIn, GitHub, Google Scholar, and Resume (hero on Home only).
 
 Visual styling lives in `style.css`.
@@ -116,4 +116,4 @@ http://localhost:8000
 
 ## Last Updated
 
-October 2026
+December 2026
