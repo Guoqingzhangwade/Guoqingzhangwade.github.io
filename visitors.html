@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Map | Guoqing Zhang</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+    <link rel="apple-touch-icon" href="images/favicon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="visitors.css">
+    <script src="city-map.js" defer></script>
+    <script src="visitor-report.js" defer></script>
+</head>
+<body>
+    <nav class="sitenav" aria-label="Site navigation">
+        <div class="sitenav-inner">
+            <a href="index.html" class="sitenav-brand">Guoqing Zhang</a>
+            <div class="sitenav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="news.html">News</a>
+                <a href="projects.html">Projects</a>
+                <a href="publications.html">Publications</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="content visitors" id="visitors">
+            <div class="home-heading">
+                <h1 class="utility-title">Visitor Map</h1>
+                <div class="view-range" role="group" aria-label="Time range" hidden>
+                    <button type="button" data-period="all" aria-pressed="true">All time</button>
+                    <button type="button" data-period="recent" aria-pressed="false">Last 30 days</button>
+                </div>
+            </div>
+            <p class="view-status" role="status">JavaScript is required to display the map.</p>
+            <div class="visitor-content" hidden>
+                <div class="visitor-geo">
+                    <div class="map-toolbar">
+                        <div class="map-key"><span>City</span><span>Country views</span></div>
+                        <div class="map-zoom" role="group" aria-label="Map zoom" hidden>
+                            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                            <button type="button" data-zoom="reset">Reset</button>
+                        </div>
+                    </div>
+                    <div class="visitor-map" aria-hidden="true"></div>
+                    <p class="map-caption" aria-live="polite"></p>
+                </div>
+                <div class="visitor-stats">
+                    <dl aria-live="polite">
+                        <div><dt>Total page views</dt><dd id="view-total"></dd></div>
+                        <div><dt>Countries &amp; regions</dt><dd id="view-places"></dd></div>
+                    </dl>
+                    <p id="view-dates"></p>
+                    <div class="view-group" role="group" aria-label="Group views by">
+                        <button type="button" data-group="cities" aria-pressed="true">Cities</button>
+                        <button type="button" data-group="countries" aria-pressed="false">Countries &amp; regions</button>
+                    </div>
+                    <ol class="view-counts" aria-label="Page views by location"></ol>
+                </div>
+            </div>
+            <details class="view-info view-history" hidden>
+                <summary>Daily views over the last 30 days</summary>
+                <ol class="daily-views"></ol>
+            </details>
+            <details class="view-info">
+                <summary>How to read the map</summary>
+                <p>Shading shows page views by country or region. Each dot marks an estimated city.
+                    Zoom in to separate nearby cities. Views without a city still count toward the totals.
+                    Dates use UTC.</p>
+                <p>Viewing this report does not add a page view. See <a href="privacy.html">Privacy</a>
+                    to manage counting on the rest of the site.</p>
+            </details>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Guoqing Zhang <span class="footer-meta">Updated December 2026 &middot; <a href="privacy.html">Privacy</a></span></p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,40 +1,8 @@
-(() => {
+(async () => {
     "use strict";
-    const endpoint = "https://guoqing-portfolio-views.musicalhost.chatgpt.site";
-    const live = location.origin === "https://guoqingzhangwade.github.io";
     const panel = document.querySelector("#visitors");
-    if (!live) return;
-    const preference = "portfolio.disableViews";
-    const privateMode = navigator.globalPrivacyControl || navigator.doNotTrack === "1" || window.doNotTrack === "1";
-    let optedOut = false;
-    try {
-        optedOut = localStorage.getItem(preference) === "yes";
-        if (panel && !privateMode) {
-            const choice = panel.querySelector("#privacy-choice");
-            const describe = () => {
-                choice.textContent = optedOut ? "Allow future views from this browser"
-                    : "Exclude future views from this browser";
-            };
-            describe();
-            choice.hidden = false;
-            choice.onclick = () => {
-                try {
-                    if (optedOut) localStorage.removeItem(preference);
-                    else localStorage.setItem(preference, "yes");
-                    optedOut = !optedOut;
-                    describe();
-                } catch {
-                    choice.textContent = "Preferences unavailable. Use Do Not Track instead.";
-                }
-            };
-        }
-    } catch {
-        // Storage may be unavailable. Browser privacy signals still apply.
-    }
-    const count = !privateMode && !optedOut && !navigator.webdriver;
-    if (!panel && !count) return;
-
-    const common = { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" };
+    const status = panel.querySelector(".view-status");
+    status.textContent = "Loading visitor statistics…";
     const number = new Intl.NumberFormat("en-US");
     const date = new Intl.DateTimeFormat("en-US", {
         timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
@@ -42,30 +10,6 @@
     const names = typeof Intl.DisplayNames === "function"
         ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
     const label = code => code === "ZZ" ? "Unknown region" : names?.of(code) || code;
-
-    async function approximateCity() {
-        const controller = new AbortController();
-        const stop = () => controller.abort();
-        const timer = setTimeout(stop, 1800);
-        window.addEventListener("pagehide", stop, { once: true });
-        try {
-            const result = await fetch("https://get.geojs.io/v1/ip/geo.json", {
-                ...common, signal: controller.signal
-            });
-            if (!result.ok) return;
-            const { city, region, country_code, latitude, longitude, accuracy } = await result.json();
-            if (!city || !/^[A-Z]{2}$/.test(country_code) || Number(accuracy) > 100) return;
-            if ([latitude, longitude].some(n => n == null || !String(n).trim() || !Number.isFinite(Number(n)))) return;
-            // Whitelist only the place name and a coarse grid point, never the raw response.
-            return JSON.stringify({ country: country_code, city, region: region || "",
-                lat10: Math.round(Number(latitude) * 10), lon10: Math.round(Number(longitude) * 10) });
-        } catch {
-            return; // A blocked or slow lookup still counts as a country-level view.
-        } finally {
-            clearTimeout(timer);
-            window.removeEventListener("pagehide", stop);
-        }
-    }
 
     async function loadMap() {
         const response = await fetch("images/visitor-world.svg", { signal: AbortSignal.timeout?.(10000) });
@@ -220,40 +164,17 @@
         panel.querySelector(".view-status").hidden = true;
         range.hidden = false;
         panel.querySelector(".visitor-content").hidden = false;
-
-        // Resolve a direct link again once the map has expanded the document.
-        if (location.hash === "#visitors" && panel.getBoundingClientRect().top > 84) {
-            panel.scrollIntoView({ block: "start", behavior: "instant" });
-        }
     }
 
-    async function start() {
-        if (panel) panel.hidden = false;
-        const map = panel && loadMap().catch(() => null);
-        try {
-            const path = count ? (panel ? "/view?summary=1" : "/view") : "/stats";
-            const body = count ? await approximateCity() : undefined;
-            const response = await fetch(endpoint + path, {
-                ...common, method: count ? "POST" : "GET", body, keepalive: true,
-                signal: AbortSignal.timeout?.(10000)
-            });
-            if (!panel) return;
-            if (!response.ok) throw new Error("Statistics unavailable");
-            showStats(await response.json(), await map);
-        } catch {
-            if (panel) {
-                panel.querySelector(".view-status").textContent = "Visitor statistics are temporarily unavailable.";
-            }
-        }
-    }
-
-    if (document.visibilityState === "visible") {
-        start();
-    } else {
-        document.addEventListener("visibilitychange", function ready() {
-            if (document.visibilityState !== "visible") return;
-            document.removeEventListener("visibilitychange", ready);
-            start();
+    try {
+        const map = loadMap().catch(() => null);
+        const response = await fetch("https://guoqing-portfolio-views.musicalhost.chatgpt.site/stats", {
+            credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
+            signal: AbortSignal.timeout?.(10000)
         });
+        if (!response.ok) throw new Error("Statistics unavailable");
+        showStats(await response.json(), await map);
+    } catch {
+        status.textContent = "Visitor statistics are temporarily unavailable.";
     }
 })();

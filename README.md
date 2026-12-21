@@ -14,7 +14,7 @@ The site is a static, multi-page HTML/CSS portfolio (no build step, no framework
 - Johnson & Johnson and Auris Health robotics R&D experience
 - Stevens Ph.D. research projects on shape, force, and wrench estimation
 - TMECH/AIM Focused Section paper published June 24, 2026 and presented at AIM 2026 (Genoa). Co-author Dr. Long Wang presented the TRO paper at IROS 2026 (Pittsburgh).
-- A visitor map with daily page views and country-level totals. GoatCounter is optional and remains disabled.
+- A standalone visitor report with daily page views, country totals and estimated cities. GoatCounter is optional and remains disabled.
 
 ## File Structure
 
@@ -26,7 +26,11 @@ Guoqingzhangwade.github.io/
 |-- projects.html          (Research showcase + Featured Projects & Experience)
 |-- publications.html      (Selected Publications)
 |-- style.css
-|-- visitors.js           (Visitor map and page-view requests)
+|-- privacy.html           (Privacy disclosure and browser opt-out)
+|-- page-views.js          (Counting and privacy preferences)
+|-- visitors.html          (Standalone visitor report)
+|-- visitors.css           (Report styles)
+|-- visitor-report.js      (Read-only statistics and map controls)
 |-- city-map.js           (City projection, marker layout, zoom and pan)
 |-- analytics.js           (Optional GoatCounter integration)
 |-- README.md
@@ -52,7 +56,7 @@ Guoqingzhangwade.github.io/
 
 ## Editing Guide
 
-The site is split into five pages that each repeat the same `<nav class="sitenav">` and `<footer>` markup (copy/paste, no templating) — if you change the nav links, update it in all five files.
+The five portfolio pages and two utility pages share the same navigation. Update the navigation markup in all seven HTML files when changing links. Keep the report out of the navigation and the footer.
 
 - `index.html` shows the current affiliation, research focus, and contact links. It also previews the latest three news entries and two papers with DOI and arXiv links.
 - `about.html`: full bio paragraphs + Technical Skills grid.
@@ -61,7 +65,7 @@ The site is split into five pages that each repeat the same `<nav class="sitenav
 - `publications.html` lists selected papers. Each published paper has DOI and arXiv links in `.publication-actions`. The two featured papers also have thumbnails.
 - Contact links row: Email, LinkedIn, GitHub, Google Scholar, and Resume (hero on Home only).
 
-Visual styling lives in `style.css`.
+Shared styles live in `style.css`. Only the report loads `visitors.css`.
 
 - Colors and spacing are defined in the `:root` block.
 - Nav styling is under `.sitenav` (the current page gets `.active`); the Home hero is `.hero` / `.hero-identity` / `.hero-photo`; inner-page banners use `.page-header`; News entries are under `.news-list` (full) / `.home-news-preview` (Home teaser).
@@ -72,16 +76,18 @@ If a large image needs to be reused as a small thumbnail (as with the publicatio
 
 ## Visitor map
 
-The five public pages load `visitors.js`. Each visible page load, including refreshes, records one page view. Local previews, browser automation and requests with Do Not Track or Global Privacy Control are excluded. The homepage also offers a browser-specific opt-out in the map’s privacy disclosure. Local storage holds only this preference.
+The five portfolio pages load `page-views.js` with `data-count`. Each visible page load, including a refresh, records one view on the production domain. The [privacy page](https://guoqingzhangwade.github.io/privacy.html) lets visitors exclude future views from the current browser. The choice uses the existing `portfolio.disableViews` key. Excluded browsers, Do Not Track, Global Privacy Control and automated previews skip both the GeoJS lookup and counting.
 
-The [visitor map](https://guoqingzhangwade.github.io/#visitors) shows country totals as shading, with one dot per identified city. Select a city from the list or the map to zoom in. Drag the enlarged map or use the zoom controls. Nearby dots separate for readability, with fine lines back to their locations. The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain outlines and the Equal Earth projection.
+Open `/visitors.html` directly to check the report. Old bookmarks to `/#visitors` redirect there without counting a view. The page requests `noindex` and has no link in the portfolio. Anyone with the URL can still read the report. Neither the report nor the privacy page counts views or looks up a city.
+
+The map shows country totals as shading, with one dot per identified city. Select a city from the list or the map to zoom in. Drag the enlarged map or use the zoom controls. Nearby dots separate for readability, with fine lines back to their locations. The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain outlines and the Equal Earth projection.
 
 For eligible loads the browser requests an estimate from [GeoJS](https://www.geojs.io/privacy/), which sees the connecting IP and uses MaxMind GeoLite. The counter receives only the estimated city, region, country code and coordinates rounded to tenths of a degree. Lookups that fail, take over 1.8 seconds, report a radius over 100 km or disagree with the edge country fall back to a country count. Earlier country-only views cannot be assigned to cities. VPNs and mobile networks can affect estimates.
 
 The [counter](https://guoqing-portfolio-views.musicalhost.chatgpt.site/stats) is a separate public ChatGPT Sites Worker. Its D1 tables are `daily_views` (UTC date, country, count) and `daily_city_views` (UTC date, country, region, city, approximate grid coordinates and count). City counts are a subset of the country totals. The counter does not persist visitor IPs, device IDs or request-level logs.
 
-- `GET /stats` reads aggregate counts including daily totals for the last 30 days. The homepage uses `POST /view?summary=1` to include the new view. Other pages use `POST /view`. Map interactions never count as views.
-- If the domain changes, update the allowed origin in both the Worker and `visitors.js`. The browser origin check and location validation cannot exclude all bots or forged reports.
+- `GET /stats` reads aggregate counts including daily totals for the last 30 days. Only the report reads this endpoint. The five portfolio pages use `POST /view`.
+- If the domain changes, update the allowed origin in both the Worker and `page-views.js`. The browser origin check and location validation cannot exclude all bots or forged reports.
 
 ## Optional GoatCounter integration
 
@@ -128,7 +134,7 @@ http://localhost:8000
 - Check project images on desktop and mobile widths.
 - Verify external links for email, LinkedIn, GitHub, report, and demo video.
 - Proofread publication statuses and news dates before sending the site with job applications.
-- If you edited the nav or footer, confirm all five pages still match.
+- Verify navigation on all seven pages and check that the portfolio footers link to Privacy.
 
 ## Last Updated
 

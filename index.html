@@ -26,8 +26,7 @@
         };
     </script>
     <script src="analytics.js"></script>
-    <script src="city-map.js" defer></script>
-    <script src="visitors.js" defer></script>
+    <script src="page-views.js" data-count defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
@@ -129,65 +128,10 @@
                     </div>
                 </article>
             </section>
-
-            <section class="visitors" id="visitors" aria-labelledby="visitors-title" hidden>
-                <div class="home-heading">
-                    <h2 id="visitors-title">Visitor Map</h2>
-                    <div class="view-range" role="group" aria-label="Time range" hidden>
-                        <button type="button" data-period="all" aria-pressed="true">All time</button>
-                        <button type="button" data-period="recent" aria-pressed="false">Last 30 days</button>
-                    </div>
-                </div>
-                <p class="view-status" role="status">Loading visitor statistics…</p>
-                <div class="visitor-content" hidden>
-                    <div class="visitor-geo">
-                        <div class="map-toolbar">
-                            <div class="map-key"><span>City</span><span>Country views</span></div>
-                            <div class="map-zoom" role="group" aria-label="Map zoom" hidden>
-                                <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-                                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-                                <button type="button" data-zoom="reset">Reset</button>
-                            </div>
-                        </div>
-                        <div class="visitor-map" aria-hidden="true"></div>
-                        <p class="map-caption" aria-live="polite"></p>
-                    </div>
-                    <div class="visitor-stats">
-                        <dl aria-live="polite">
-                            <div><dt>Total page views</dt><dd id="view-total"></dd></div>
-                            <div><dt>Countries &amp; regions</dt><dd id="view-places"></dd></div>
-                        </dl>
-                        <p id="view-dates"></p>
-                        <div class="view-group" role="group" aria-label="Group views by">
-                            <button type="button" data-group="cities" aria-pressed="true">Cities</button>
-                            <button type="button" data-group="countries" aria-pressed="false">Countries &amp; regions</button>
-                        </div>
-                        <ol class="view-counts" aria-label="Page views by location"></ol>
-                    </div>
-                </div>
-                <details class="view-info view-history" hidden>
-                    <summary>Daily views over the last 30 days</summary>
-                    <ol class="daily-views"></ol>
-                </details>
-                <details class="view-info">
-                    <summary>How views are counted &amp; privacy</summary>
-                    <p>Each page load across this portfolio counts as one view, including refreshes.
-                        Shading shows country and region totals. Each dot represents an estimated city.
-                        Zoom in to separate nearby cities. Views without a city are included in the totals.
-                        Dates use UTC.</p>
-                    <p>Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>,
-                        which uses your network IP address and MaxMind GeoLite data to estimate your city.
-                        VPNs and mobile networks can affect accuracy. The counter stores daily totals with
-                        place names and approximate map coordinates. It stores no IP addresses or visitor IDs
-                        and uses no tracking cookies.</p>
-                    <p>Do Not Track and Global Privacy Control disable both the city lookup and counting.</p>
-                    <button type="button" id="privacy-choice" hidden></button>
-                </details>
-            </section>
         </main>
 
         <footer>
-            <p>&copy; 2026 Guoqing Zhang &middot; Updated December 2026</p>
+            <p>&copy; 2026 Guoqing Zhang <span class="footer-meta">Updated December 2026 &middot; <a href="privacy.html">Privacy</a></span></p>
         </footer>
     </div>
 </body>
