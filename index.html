@@ -26,6 +26,7 @@
         };
     </script>
     <script src="analytics.js"></script>
+    <script src="visitors.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
@@ -126,6 +127,43 @@
                         </div>
                     </div>
                 </article>
+            </section>
+
+            <section class="visitors" id="visitors" aria-labelledby="visitors-title" hidden>
+                <div class="home-heading">
+                    <h2 id="visitors-title">Visitor Map</h2>
+                    <div class="view-range" role="group" aria-label="Time range" hidden>
+                        <button type="button" data-period="all" aria-pressed="true">All time</button>
+                        <button type="button" data-period="recent" aria-pressed="false">Last 30 days</button>
+                    </div>
+                </div>
+                <p class="view-status" role="status">Loading visitor statistics…</p>
+                <div class="visitor-content" hidden>
+                    <div class="visitor-geo">
+                        <div class="visitor-map" aria-hidden="true"></div>
+                        <p class="map-caption" aria-live="polite"></p>
+                    </div>
+                    <div class="visitor-stats">
+                        <dl aria-live="polite">
+                            <div><dt>Total page views</dt><dd id="view-total"></dd></div>
+                            <div><dt>Countries &amp; regions</dt><dd id="view-places"></dd></div>
+                        </dl>
+                        <p id="view-dates"></p>
+                        <ol class="view-counts" aria-label="Page views by country or region"></ol>
+                    </div>
+                </div>
+                <details class="view-info view-history" hidden>
+                    <summary>Daily views over the last 30 days</summary>
+                    <ol class="daily-views"></ol>
+                </details>
+                <details class="view-info">
+                    <summary>How views are counted</summary>
+                    <p>Each page load across this portfolio counts as one view, including refreshes.
+                        The counter uses the network’s approximate country or region. VPNs can affect the location.
+                        Only daily totals by country or region are stored in the counter. It uses no
+                        tracking cookies and skips browsers that send Do Not Track or Global Privacy Control.
+                        Dates use UTC.</p>
+                </details>
             </section>
         </main>
 

@@ -14,7 +14,7 @@ The site is a static, multi-page HTML/CSS portfolio (no build step, no framework
 - Johnson & Johnson and Auris Health robotics R&D experience
 - Stevens Ph.D. research projects on shape, force, and wrench estimation
 - TMECH/AIM Focused Section paper published June 24, 2026 and presented at AIM 2026 (Genoa). Co-author Dr. Long Wang presented the TRO paper at IROS 2026 (Pittsburgh).
-- Lightweight optional GoatCounter analytics wiring
+- A visitor map with daily page views and country-level totals. GoatCounter is optional and remains disabled.
 
 ## File Structure
 
@@ -26,7 +26,8 @@ Guoqingzhangwade.github.io/
 |-- projects.html          (Research showcase + Featured Projects & Experience)
 |-- publications.html      (Selected Publications)
 |-- style.css
-|-- analytics.js
+|-- visitors.js           (Visitor map and page-view requests)
+|-- analytics.js           (Optional GoatCounter integration)
 |-- README.md
 |-- files/
 |   |-- Resume_Guoqing_Zhang.pdf
@@ -35,6 +36,7 @@ Guoqingzhangwade.github.io/
 |   `-- Resume_Guoqing_2026_v3.pdf
 |-- images/
 |   |-- profile.jpg
+|   |-- visitor-world.svg  (Natural Earth country boundaries and label points)
 |   |-- favicon-32.png / favicon-192.png / favicon-512.png
 |   |-- thumb-shape-estimation.jpg / thumb-shape-force.jpg  (publication thumbnails)
 |   |-- Large_scale_continuum_testbed.jpg
@@ -67,7 +69,17 @@ Visual styling lives in `style.css`.
 
 If a large image needs to be reused as a small thumbnail (as with the publication cards), render/resize it down first — don't link the original asset directly if it's multiple MB; see `images/thumb-shape-estimation.jpg` for an example (rendered down from a 23 MB SVG to 23 KB).
 
-## Analytics
+## Visitor map
+
+The five portfolio pages load `visitors.js`. Each visible page load on `https://guoqingzhangwade.github.io` sends one anonymous request, including refreshes. The counter excludes automated previews, prefetches, and browsers that signal Do Not Track or Global Privacy Control. The map at `/#visitors` shows all-time or 30-day totals, a country and region list, and daily history for the last 30 days. Switching filters does not add a view.
+
+The [portfolio counter](https://guoqing-portfolio-views.musicalhost.chatgpt.site/stats) runs separately as a public ChatGPT Sites Worker. Its D1 table `daily_views` holds only the UTC date, country code, and count. The Worker infers the approximate country from Cloudflare request metadata. It does not write IP addresses or visitor identifiers to the database. Unlocated views (`ZZ`) count toward total views. The browser sends no credentials, referrer, page URL, or persistent visitor ID.
+
+- `GET /stats` reads aggregate counts. The homepage requests `POST /view?summary=1` to include the new view in the returned totals. Other pages use `POST /view` without a summary.
+- If the portfolio domain changes, update the allowed origin in both the Worker and `visitors.js`. The origin check prevents cross-site browser writes. Like other public counters, it cannot exclude all bots or forged requests.
+- The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain country boundaries and representative points in the Equal Earth projection. Dots represent regions, not exact visitor locations.
+
+## Optional GoatCounter integration
 
 The portfolio includes optional GoatCounter analytics for:
 
@@ -75,7 +87,7 @@ The portfolio includes optional GoatCounter analytics for:
 - Email, LinkedIn, GitHub, and resume clicks
 - Laboratory Assistive Hand report and demo video clicks
 
-Analytics are disabled by default. To enable them, edit this block in `index.html`:
+GoatCounter is disabled by default. To enable it on a page, update its configuration block.
 
 ```html
 <script>
