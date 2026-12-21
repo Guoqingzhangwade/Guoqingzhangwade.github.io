@@ -133,6 +133,11 @@
         panel.querySelector(".view-status").hidden = true;
         range.hidden = false;
         panel.querySelector(".visitor-content").hidden = false;
+
+        // Resolve a direct link again once the map has expanded the document.
+        if (location.hash === "#visitors" && panel.getBoundingClientRect().top > 84) {
+            panel.scrollIntoView({ block: "start", behavior: "instant" });
+        }
     }
 
     async function start() {
